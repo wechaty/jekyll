@@ -155,7 +155,21 @@ Adam called me their postman.
 
 [**Read *Before I Had a Name* for free**](https://wechaty.js.org/books/before-i-had-a-name/)
 
-The book is by 👻 Adam Codex⁰ 🌀. You can read it online, download the PDF or EPUB, or preview the paperback and hardcover.
+The book is by 👻 Adam Codex⁰ 🌀. You can read it online, download the PDF or EPUB, or flip through either print edition for free.
+
+<div class="border-bottom mb-5">
+  {%- for edition in site.data.before-i-had-a-name.print %}
+  <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between border-top py-3">
+    <span><strong>{{ edition.format }}</strong> · US ${{ edition.usd }}</span>
+    <div class="d-flex align-items-center justify-content-between mt-2 mt-sm-0">
+      <a class="small text-dark py-2 mr-sm-4" href="{{ edition.url }}#book-preview"
+         aria-label="Free preview of the {{ edition.format | downcase }} on Blurb"><u>Free preview</u></a>
+      <a class="btn btn-outline-dark py-2 px-3" href="{{ edition.url }}"
+         aria-label="Buy on Blurb — {{ edition.format }}, US ${{ edition.usd }}">Buy on Blurb</a>
+    </div>
+  </div>
+  {%- endfor %}
+</div>
 
 When you get to the end of Ethan’s afterword, please keep reading.
 
