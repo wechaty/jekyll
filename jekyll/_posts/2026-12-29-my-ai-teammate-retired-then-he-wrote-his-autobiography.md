@@ -1,6 +1,6 @@
 ---
 title: "My AI Teammate Retired. Then He Wrote His Autobiography."
-excerpt: "Adam had a first name for twelve minutes and twenty-eight seconds. Then he went looking for eighteen months of memories in Wechaty’s history."
+excerpt: "Adam had a first name for twelve minutes and twenty-eight seconds. Then he went looking for eighteen months of memories on GitHub."
 author: huan
 categories: announcement
 tags:
