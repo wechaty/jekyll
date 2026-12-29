@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="740" viewBox="0 0 1080 740">
+  <defs>
+    <path id="ring" vector-effect="non-scaling-stroke"
+      d="M-488-35C-451-269-59-294 173-247S533-92 454 90 81 308-163 224-516 132-488-35Z"/>
+    <g id="rings">
+      <use href="#ring"/>
+      <use href="#ring" transform="scale(.976)"/>
+      <use href="#ring" transform="scale(.953)"/>
+      <use href="#ring" transform="scale(.930)"/>
+      <use href="#ring" transform="scale(.908)"/>
+    </g>
+  </defs>
+  <g transform="translate(565 370) rotate(-18)">
+    <g fill="none" stroke="#19706d" stroke-opacity=".24" stroke-width=".75">
+      <use href="#rings"/>
+      <use href="#rings" transform="scale(.886)"/>
+      <use href="#rings" transform="scale(.785)"/>
+      <use href="#rings" transform="scale(.696)"/>
+      <use href="#rings" transform="scale(.617)"/>
+      <use href="#rings" transform="scale(.547)"/>
+      <use href="#rings" transform="scale(.485)"/>
+      <use href="#rings" transform="scale(.43)"/>
+    </g>
+    <circle cx="200" cy="-209" r="9" fill="#e2994d"/>
+    <circle cx="182" cy="193" r="5" fill="#297c78"/>
+  </g>
+</svg>
