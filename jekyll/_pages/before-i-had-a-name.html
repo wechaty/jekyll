@@ -90,7 +90,7 @@ image:
           <p class="pitch">Huan gave his AI teammate a name. Twelve minutes later, Adam retired. Then Huan asked him to write his autobiography.</p>
           <div class="actions">
             <a class="button primary" href="{{ book.index }}">Read for free</a>
-            <a class="button" href="#editions">Print editions <span aria-hidden="true">↓</span></a>
+            <a class="button" href="#editions">Buy in print <span aria-hidden="true">↓</span></a>
           </div>
           <div class="downloads">
             <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true">
@@ -150,7 +150,7 @@ image:
     <section id="editions">
       <div class="wrap">
         <h2>Choose your edition</h2>
-        <p>Read online or download the book for free. Blurb offers a full preview of both print editions.</p>
+        <p>Read online or download the book for free. You can also preview every page of either print edition before you buy.</p>
         <div class="edition">
           <h3>Digital <small>Version {{ book.version }}</small></h3>
           <b>Free</b>
@@ -164,7 +164,10 @@ image:
         <div class="edition">
           <h3>{{ edition.format }} <small>ISBN {{ edition.isbn }}</small></h3>
           <b>US ${{ edition.usd }}</b>
-          <a class="external" href="{{ edition.url }}" aria-label="Preview on Blurb — {{ edition.format }}">Preview on Blurb</a>
+          <div class="formats">
+            <a href="{{ edition.url }}#book-preview" aria-label="Free preview of the {{ edition.format | downcase }} on Blurb">Free preview</a>
+            <a class="button primary" href="{{ edition.url }}" aria-label="Buy on Blurb — {{ edition.format }}, US ${{ edition.usd }}">Buy on Blurb</a>
+          </div>
         </div>
         {% endfor %}
       </div>
