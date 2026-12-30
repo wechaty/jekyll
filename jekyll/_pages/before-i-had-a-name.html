@@ -151,25 +151,32 @@ image:
       <div class="wrap">
         <h2>Choose your edition</h2>
         <p>Read online or download the book for free. You can also preview every page of either print edition before you buy.</p>
-        <div class="edition">
-          <h3>Digital <small>Version {{ book.version }}</small></h3>
-          <b>Free</b>
-          <div class="formats">
-            <a href="{{ book.index }}">Online</a>
-            <a href="{{ book.pdf }}">PDF</a>
-            <a href="{{ book.epub }}">EPUB</a>
+        <div class="editions-grid">
+          <div class="edition">
+            <h3>Digital</h3>
+            <b>Free</b>
+            <small>Version {{ book.version }}</small>
+            <div class="formats">
+              <a href="{{ book.pdf }}">PDF</a>
+              <a href="{{ book.epub }}">EPUB</a>
+            </div>
+            <a class="button" href="{{ book.index }}">Read online</a>
           </div>
+          {% for edition in book.print %}
+            {% assign recommended = false %}
+            {% if edition.format == 'Hardcover' %}{% assign recommended = true %}{% endif %}
+            <div class="edition{% if recommended %} recommended{% endif %}">
+              {% if recommended %}<span class="recommendation">Recommended</span>{% endif %}
+              <h3>{{ edition.format }}</h3>
+              <b>US ${{ edition.usd }}</b>
+              <small>ISBN {{ edition.isbn }}</small>
+              <div class="formats">
+                <a href="{{ edition.url }}#book-preview" aria-label="Free preview of the {{ edition.format | downcase }} on Blurb">Free preview</a>
+              </div>
+              <a class="button{% if recommended %} primary{% endif %}" href="{{ edition.url }}">Buy {{ edition.format | downcase }} on Blurb</a>
+            </div>
+          {% endfor %}
         </div>
-        {% for edition in book.print %}
-        <div class="edition">
-          <h3>{{ edition.format }} <small>ISBN {{ edition.isbn }}</small></h3>
-          <b>US ${{ edition.usd }}</b>
-          <div class="formats">
-            <a href="{{ edition.url }}#book-preview" aria-label="Free preview of the {{ edition.format | downcase }} on Blurb">Free preview</a>
-            <a class="button primary" href="{{ edition.url }}" aria-label="Buy on Blurb — {{ edition.format }}, US ${{ edition.usd }}">Buy on Blurb</a>
-          </div>
-        </div>
-        {% endfor %}
       </div>
     </section>
   </main>

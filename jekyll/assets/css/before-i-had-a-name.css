@@ -128,20 +128,47 @@ article blockquote { font-size: 1.35rem; line-height: 1.4; margin: 1.2rem 0 1.6r
 article a { margin-top: auto; }
 #editions { background: #edf1e9; }
 #editions p { margin: 1.1rem 0 2rem; }
-.edition {
+.editions-grid {
   display: grid;
-  grid-template-columns: 2fr 1fr minmax(18rem, 1fr);
-  align-items: center;
-  padding: 1.6rem 0;
-  border-top: 1px solid var(--rule);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  padding-top: .75rem;
 }
-.edition:last-child { border-bottom: 1px solid var(--rule); }
-.edition small { display: block; font: .82rem var(--sans); letter-spacing: .04em; margin-top: .55rem; color: #485a5a; }
-.edition b { font: 1.4rem var(--serif); }
-.edition > :last-child { justify-self: end; }
-.formats { gap: 1.25rem; flex-wrap: wrap; }
-.formats a { padding-block: .65rem; }
-.formats .button { gap: .75rem; padding-inline: 1rem; font-size: .95rem; }
+.edition {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  padding: 2rem clamp(1rem, 2vw, 2rem) 1.5rem;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: .75rem;
+}
+.edition b { margin: .6rem 0 .25rem; font: 2rem var(--serif); }
+.edition small { color: #485a5a; margin-bottom: 1rem; }
+.formats { justify-content: center; gap: 1.25rem; flex-wrap: wrap; margin: auto 0 .75rem; }
+.formats a { padding-block: .7rem; }
+.edition .button { padding-inline: .5rem; font-size: .95rem; }
+.recommended {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.recommendation {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: .35rem 1rem;
+  border-radius: 2rem;
+  font-size: .875rem;
+  font-weight: 700;
+}
+.recommended small { color: #c5ded9; }
+.recommended .formats a:not(.button) { color: #a4ded6; }
+.recommended .formats a:hover { text-decoration-thickness: 2px; }
+.recommendation, .recommended .primary { color: var(--ink); background: #ffb367; }
+.recommended .primary:is(:hover, :focus-visible) { background: var(--paper); color: var(--ink); }
 footer p { font-size: clamp(1.7rem, 3.4vw, 2.9rem); line-height: 1.25; margin-bottom: 1.4rem; }
 footer em { color: #a4ded6; }
 
@@ -177,9 +204,7 @@ footer em { color: #a4ded6; }
   article + article { border-left: none; padding-left: 0; }
   article h3 { font-size: 1.5rem; }
   article blockquote { margin: .85rem 0 1rem; }
-  .edition { grid-template-columns: 1fr auto; row-gap: 1rem; }
-  .edition b { font-size: 1.12rem; }
-  .edition > :last-child { grid-column: 1 / -1; justify-self: start; }
+  .editions-grid { grid-template-columns: 1fr; gap: 2rem; }
 }
 @media (max-width: 375px) {
   .actions .button { flex: 1 0 100%; }
